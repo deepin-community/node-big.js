@@ -1,7 +1,7 @@
 /*
- *  big.js v6.0.3
+ *  big.js v6.2.1
  *  A small, fast, easy-to-use library for arbitrary-precision decimal arithmetic.
- *  Copyright (c) 2020 Michael Mclaughlin
+ *  Copyright (c) 2022 Michael Mclaughlin
  *  https://github.com/MikeMcl/big.js/LICENCE.md
  */
 
@@ -95,8 +95,8 @@ function _Big_() {
       x.c = n.c.slice();
     } else {
       if (typeof n !== 'string') {
-        if (Big.strict === true) {
-          throw TypeError(INVALID + 'number');
+        if (Big.strict === true && typeof n !== 'bigint') {
+          throw TypeError(INVALID + 'value');
         }
 
         // Minus zero?
@@ -117,6 +117,10 @@ function _Big_() {
   Big.NE = NE;
   Big.PE = PE;
   Big.strict = STRICT;
+  Big.roundDown = 0;
+  Big.roundHalfUp = 1;
+  Big.roundHalfEven = 2;
+  Big.roundUp = 3;
 
   return Big;
 }
@@ -189,7 +193,7 @@ function parse(x, n) {
 function round(x, sd, rm, more) {
   var xc = x.c;
 
-  if (rm === UNDEFINED) rm = Big.RM;
+  if (rm === UNDEFINED) rm = x.constructor.RM;
   if (rm !== 0 && rm !== 1 && rm !== 2 && rm !== 3) {
     throw Error(INVALID_RM);
   }
@@ -223,17 +227,18 @@ function round(x, sd, rm, more) {
       rm === 3 && (more || !!xc[0]);
 
     // Remove any digits after the required precision.
-    xc.length = sd--;
+    xc.length = sd;
 
     // Round up?
     if (more) {
 
       // Rounding up may mean the previous digit has to be rounded up.
-      for (; ++xc[sd] > 9;) {
+      for (; ++xc[--sd] > 9;) {
         xc[sd] = 0;
-        if (!sd--) {
+        if (sd === 0) {
           ++x.e;
           xc.unshift(1);
+          break;
         }
       }
     }
@@ -625,6 +630,16 @@ P.mod = function (y) {
 
 
 /*
+ * Return a new Big whose value is the value of this Big negated.
+ */
+P.neg = function () {
+  var x = new this.constructor(this);
+  x.s = -x.s;
+  return x;
+};
+
+
+/*
  * Return a new Big whose value is the value of this Big plus the value of Big y.
  */
 P.plus = P.add = function (y) {
@@ -942,7 +957,7 @@ P.toFixed = function (dp, rm) {
  * Big.PE, or a negative exponent equal to or less than Big.NE.
  * Omit the sign for negative zero.
  */
-P.toJSON = P.toString = function () {
+P[Symbol.for('nodejs.util.inspect.custom')] = P.toJSON = P.toString = function () {
   var x = this,
     Big = x.constructor;
   return stringify(x, x.e <= Big.NE || x.e >= Big.PE, !!x.c[0]);

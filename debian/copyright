@@ -2,6 +2,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: big.js
 Upstream-Contact: https://github.com/MikeMcl/big.js/issues
 Source: https://github.com/MikeMcl/big.js#readme
+ https://registry.npmjs.org/@types/big.js
 Files-Excluded: perf/*
  big.min*
 
@@ -11,7 +12,11 @@ License: Expat
 
 Files: debian/*
 Copyright: 2016 Thorsten Alteholz <debian@alteholz.de>
- 2020 Xavier Guimard <yadd@debian.org>
+ 2020 Yadd <yadd@debian.org>
+License: Expat
+
+Files: types-*/*
+Copyright: Microsoft Corporation
 License: Expat
 
 License: Expat

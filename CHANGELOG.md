@@ -1,3 +1,30 @@
+#### 6.2.1
+
+* 09/07/22
+* #191 Bugfix: `round` may result in improper coefficient.
+
+#### 6.2.0
+
+* 04/06/22
+* Add note that a Big number is created from a numbers `toString` value.
+* #173 Add `Symbol.for('nodejs.util.inspect.custom')`.
+* Allow `BigInt` when `Big.strict` is `true`.
+* #177 Add `neg` method to negate a Big number.
+* Add to *package.json* exports.
+
+#### 6.1.1
+
+* 03/05/21
+* #169 Bugfix: `round`, `toFixed` etc. using original constructor `RM` (bug introduced in *v6.0.0*).
+* #169 Correct rounding mode documentation.
+* Add version number to legacy documentation.
+
+#### 6.1.0
+
+* 26/04/21
+* #165 Add missing documentation of `toFixed` etc. rounding mode parameter.
+* #150 Add static rounding modes to `Big` constructor.
+
 #### 6.0.3
 
 * 02/12/20

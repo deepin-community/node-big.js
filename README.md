@@ -40,7 +40,7 @@ import Big from './path/to/big.mjs';
 Get a minified version from a CDN:
 
 ```html
-<script src='https://cdn.jsdelivr.net/npm/big.js@6.0.0/big.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/big.js@6.2.1/big.min.js'></script>
 ```
 
 ### [Node.js](http://nodejs.org)
@@ -64,8 +64,8 @@ import Big from 'big.js';
 ### [Deno](https://deno.land/)
 
 ```javascript
-import Big from 'https://raw.githubusercontent.com/mikemcl/big.js/v6.0.0/big.mjs';
-import Big from 'https://unpkg.com/big.js@6.0.0/big.mjs';
+import Big from 'https://raw.githubusercontent.com/mikemcl/big.js/v6.2.1/big.mjs';
+import Big from 'https://unpkg.com/big.js@6.2.1/big.mjs';
 ```
 
 ## Use
@@ -124,7 +124,7 @@ The maximum number of decimal places and the rounding mode used to round the res
 
 ```javascript
 Big.DP = 10
-Big.RM = 1
+Big.RM = Big.roundHalfUp
 
 x = new Big(2);
 y = new Big(3);
@@ -150,7 +150,7 @@ For further information see the [API](http://mikemcl.github.io/big.js/) referenc
 
 ## Minify
 
-To minify using, for example, npm and [terser](https://github.com/terser/terse)
+To minify using, for example, npm and [terser](https://github.com/terser/terser)
 
 ```bash
 $ npm install -g terser
