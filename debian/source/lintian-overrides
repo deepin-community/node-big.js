@@ -1,6 +1,11 @@
 # False positive
-very-long-line-length-in-source-file test/methods/sqrt.js line length is*
+source-is-missing [*test/methods/*.js*]
+source-contains-prebuilt-javascript-object [*test/methods/*.js*]
+very-long-line-length-in-source-file *test/methods/*.js*
 # Uninstalled files
-source-is-missing docs/* *
-source-contains-prebuilt-javascript-object docs/* *
-very-long-line-length-in-source-file docs/* *
+source-is-missing [*docs/*.html*]
+source-contains-prebuilt-javascript-object [*docs/*.html*]
+very-long-line-length-in-source-file *docs/*
+# Generic types-* path
+add-component-copyright types-*
+
